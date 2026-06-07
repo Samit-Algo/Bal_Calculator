@@ -1,0 +1,5 @@
+# Runtime dependencies (the canonical source is pyproject.toml).
+# For development, prefer:  pip install -e ".[dev]"
+requests
+folium
+streamlit

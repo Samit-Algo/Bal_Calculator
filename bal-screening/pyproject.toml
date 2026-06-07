@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bal-screening"
+version = "0.1.0"
+description = "Indicative Bushfire Attack Level (BAL) screening tool for NSW addresses."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "requests",
+    "folium",
+    "streamlit",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ruff",
+    "mypy",
+]
+
+[project.scripts]
+bal = "bal_screening.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# Verbatim AS 3959 table rows must stay aligned on one line each.
+"src/bal_screening/rules.py" = ["E501"]
+# Verbatim HTML legend block from the original map renderer.
+"src/bal_screening/visualization/map_renderer.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true       # requests / folium / streamlit ship no type stubs here
+warn_unused_ignores = true
+disallow_untyped_defs = false
+files = ["src"]
